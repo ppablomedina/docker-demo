@@ -1,0 +1,18 @@
+# Docker Compose carga este archivo automáticamente junto a docker-compose.yml
+# si está en el mismo directorio. Útil para desarrollo local (bind mounts,
+# recarga de código) sin tocar el compose "de producción".
+#
+# Para ignorarlo explícitamente: docker compose -f docker-compose.yml up
+
+services:
+  api:
+    build:
+      args:
+        APP_ENV: development
+    volumes:
+      - ./api:/app          # bind mount: tu código local se refleja dentro del contenedor
+    command: ["--bind", "0.0.0.0:8000", "--workers", "1", "--reload", "app:app"]
+
+  worker:
+    volumes:
+      - ./worker:/app
